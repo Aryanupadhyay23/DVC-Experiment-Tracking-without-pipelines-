@@ -1,0 +1,5 @@
+outs:
+- md5: 0ec3a451505845398b111a21ac543638
+  size: 18627
+  hash: md5
+  path: student_performance.csv
