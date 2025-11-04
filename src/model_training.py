@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-from dvclive import live
+from dvclive import Live
 
 df = pd.read_csv('./data/student_performance.csv')
 
@@ -14,8 +14,8 @@ y = df['Placed']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-n_estimators = 100
-max_depth = 10
+n_estimators = 20
+max_depth = 15
 
 rf = RandomForestClassifier(n_estimators = n_estimators, max_depth = max_depth)
 
@@ -32,7 +32,7 @@ with Live(save_dvc_exp=True) as live:
     live.log_param('n_estimator', n_estimators)
     live.log_param('max_depth', max_depth)
 
-    
+
 
 
 
